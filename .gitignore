@@ -1,0 +1,35 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Raw data, generated lake/feature data, and temporary outputs
+/data/raw/*
+!/data/raw/.gitkeep
+/data/lake/behavior/*
+!/data/lake/behavior/.gitkeep
+/data/features/*
+!/data/features/.gitkeep
+/out/*
+!/out/.gitkeep
+/tmp/*
+!/tmp/.gitkeep
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.zip
+*.7z
+*.rar
+
+# IDE and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

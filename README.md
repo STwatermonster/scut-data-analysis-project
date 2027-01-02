@@ -56,7 +56,9 @@ python -m venv .venv
 
 基准核对文件已生成在 `out/`：`metrics_overview.csv`、`partition_inventory.json`、`cross_table_check.json`、`benchmark.csv`。
 
-**待开发**（B，PRD 剩余内容）：`src/03_factors.py`、`src/04_model.py`、`src/05_report.py` 目前为空；包括 M15/M16/M18–M22 共 7 项指标、F01–F08 因子、`ads_schedule_forecast` 排期预测表、V01–V10 可视化、3 类模型与策略 A–D 回测、指标字典、回测结果表及不少于 3000 字/10 页的分析报告与运行视频。完整的分工、协作与配合事项见仓库外《后续开发工作与协作清单.docx》。
+**B01 已验收**　F01–F08 下单特征、历史结果可用时点与全量校验。F04 采用队友交付的配送距离，F06 仅在 B 侧排除两笔窗口异常。A 层 8,277,020 单保持原样，B 侧 8,277,018 单。见 [特征定义](docs/B01_features.md) 和 [协作疑问记录](docs/B01_questions.md)。
+
+建模、后续分析与报告单独交付。
 
 ## 运行方式
 
@@ -75,8 +77,20 @@ python -m venv .venv
 .\.venv\Scripts\python.exe src/ops_bench.py
 ```
 
+### B01 单独运行
+
+使用已交接的 data/lake/behavior 和 data/features/ads_order_feature 两套分区，在仓库根目录运行。无需重做清洗。
+
+~~~powershell
+.\.venv\Scripts\python.exe src/check_env.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe src/03_factors.py --sample
+.\.venv\Scripts\python.exe src/03_factors.py --full
+.\.venv\Scripts\python.exe src/check_factors.py
+~~~
+
 ## 交付与版本管理约定
 
 - 真实数据、生成数据、环境文件及临时产物一律不得进入 Git；禁止直接修改 `data/raw/` 原始数据。
-- 代码、SQL 与文档通过 Git 分支 `feature/ingest-pipeline` 协作；数据产物通过共享盘/网盘传递。
+- 代码、SQL 与文档由 A 侧 feature/ingest-pipeline 和 B01 的 feature/b01-accepted 分支分别维护；数据产物通过共享盘/网盘传递。
 - 协作者最小数据集合：`data/lake/behavior/`、`data/features/ads_order_feature/`、`data/features/ads_kpi_summary.parquet` 及 `out/` 基准核对文件；需自行重跑接入时再附 `data/raw/` 与 `docs/ingest_schema_decisions.xlsx`。备份目录与 `tmp/` 无需拷贝。
